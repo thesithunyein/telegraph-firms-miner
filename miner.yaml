@@ -77,3 +77,10 @@ semantics:
     reason_field: answer
   supported_intents:
     - SATELLITE_IMAGERY_ANALYSIS_GENERAL
+
+intent_mapping:
+  SATELLITE_IMAGERY_ANALYSIS_GENERAL:
+    fields:
+      verdict: verdict
+      confidence: confidence
+      answer: answer
