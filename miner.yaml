@@ -1,0 +1,31 @@
+slug: firms-fire-aqi-miner
+name: "FIRMS Fire & Smoke AQI Miner"
+version: "1.0.0"
+description: >
+  Live NASA FIRMS (VIIRS_SNPP_NRT) active-fire and thermal anomaly detection for
+  SATELLITE_IMAGERY_ANALYSIS_GENERAL, paired with Open-Meteo CAMS air quality plus
+  nearby fire/smoke context for AIR_QUALITY_INDEX_GENERAL. Zero synthetic guesses:
+  unresolved locations or unreachable upstream feeds fail closed with confidence 0.
+  Satellite parsing adapted from Mee (https://meefire.app).
+base_url: "https://telegraph-firms-miner.sithunyein-official.workers.dev"
+protocol: generic
+cost_per_call: "0.01"
+supported_intents:
+  - SATELLITE_IMAGERY_ANALYSIS_GENERAL
+  - AIR_QUALITY_INDEX_GENERAL
+endpoints:
+  SATELLITE_IMAGERY_ANALYSIS_GENERAL:
+    path: /satellite
+    method: POST
+    description: "Returns NASA FIRMS VIIRS_SNPP_NRT hotspot count, confidence breakdown, peak/total FRP (MW), and latest UTC pass for a place or lat,lon bbox."
+  AIR_QUALITY_INDEX_GENERAL:
+    path: /air-quality
+    method: POST
+    description: "Returns Open-Meteo CAMS US/EU AQI, EPA health category, PM2.5/PM10/O3/NO2 concentrations, and nearby NASA FIRMS fire count."
+docs:
+  repository: "https://github.com/thesithunyein/telegraph-firms-miner"
+  companion_app: "https://meefire.app"
+limitations:
+  - "Air quality readings are modelled (Open-Meteo CAMS), not ground-station measurements."
+  - "NASA FIRMS NRT detections have typical ~3 hour satellite latency."
+  - "FIRMS_MAP_KEY is stored server-side as a Cloudflare Worker secret and never exposed in this manifest."

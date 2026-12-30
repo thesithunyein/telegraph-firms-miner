@@ -1,0 +1,11 @@
+name = "telegraph-firms-miner"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+SERVICE_NAME = "telegraph-firms-miner"
+DEFAULT_RADIUS_KM = "100"
+CACHE_TTL_SECONDS = "600"
+
+# Set secret in Cloudflare Workers (never commit to git):
+# npx wrangler secret put FIRMS_MAP_KEY
