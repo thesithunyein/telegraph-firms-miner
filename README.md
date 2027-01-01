@@ -64,3 +64,12 @@ MIT
 | Yangon, Myanmar | 218 | 1 / 189 / 28 | 45.52 MW | 1,169.39 MW | `2026-12-31T19:34:00Z` |
 | Darwin, Australia | 16 | 0 / 16 / 0 | 15.84 MW | 133.47 MW | `2026-12-31T05:12:00Z` |
 | Los Angeles, USA | 12 | 0 / 12 / 0 | 4.33 MW | 16.65 MW | `2026-12-31T09:19:00Z` |
+
+## Live Marketplace Gap Receipt (Anjoman, 2027-01-01 UTC)
+
+A live paid request on Anjoman for `"Check active fires within 250 km of Chiang Mai, Thailand over the last 3 days"` returned **no fire detections** ([shared receipt](https://anjoman.ai/shared/iAeAv3ciaMreQpRa20gL4Q)):
+
+- The existing route hit a Sentinel-2 land-cover provider instead of an active-fire detector.
+- The FIRMS fallback queried NASA's retired Suomi NPP (`VIIRS_SNPP_NRT`) CSV, which returned column headers only (Suomi NPP stopped delivering new FIRMS data on November 2, 2026).
+
+For the exact same 250 km / 3-day Chiang Mai window, `firms-fire-aqi-miner` (`Reg #7862`, `VIIRS_NOAA20_NRT`) returned **370 live hotspots** (19 high, 320 nominal, 31 low; peak FRP `58.83 MW`; total FRP `2,230.66 MW`; latest pass `2026-12-31T19:34:00Z`). `miner.yaml` at commit `bff4588` remains untouched so `Reg #7862` stays `LIVE`.
