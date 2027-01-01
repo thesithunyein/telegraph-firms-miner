@@ -116,8 +116,8 @@ async function handleSatellite(question: string, env: Env): Promise<Response> {
 
   const answer =
     firms.hotspot_count === 0
-      ? `NASA FIRMS VIIRS_SNPP_NRT detected 0 active thermal anomalies within ${radiusKm} km of ${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)}) over the ${windowLabel}. Source: NASA LANCE FIRMS (NRT).`
-      : `NASA FIRMS VIIRS_SNPP_NRT detected ${firms.hotspot_count} active thermal anomalies (${firms.high_confidence_count} high, ${firms.nominal_confidence_count} nominal, ${firms.low_confidence_count} low confidence) within ${radiusKm} km of ${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)}) over the ${windowLabel}.${frpPart}${latestPart} Source: NASA LANCE FIRMS (NRT).`;
+      ? `NASA FIRMS VIIRS_NOAA20_NRT detected 0 active thermal anomalies within ${radiusKm} km of ${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)}) over the ${windowLabel}. Source: NASA LANCE FIRMS (NRT).`
+      : `NASA FIRMS VIIRS_NOAA20_NRT detected ${firms.hotspot_count} active thermal anomalies (${firms.high_confidence_count} high, ${firms.nominal_confidence_count} nominal, ${firms.low_confidence_count} low confidence) within ${radiusKm} km of ${loc.name} (${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)}) over the ${windowLabel}.${frpPart}${latestPart} Source: NASA LANCE FIRMS (NRT).`;
 
   return json({
     intent,
@@ -134,7 +134,7 @@ async function handleSatellite(question: string, env: Env): Promise<Response> {
     },
     sources: [
       {
-        name: "NASA LANCE FIRMS (VIIRS_SNPP_NRT)",
+        name: "NASA LANCE FIRMS (VIIRS_NOAA20_NRT)",
         url: firms.source_url_redacted,
       },
       {
@@ -205,7 +205,7 @@ async function handleAirQuality(question: string, env: Env): Promise<Response> {
   ];
   if (firms.available) {
     sources.push({
-      name: "NASA LANCE FIRMS (VIIRS_SNPP_NRT)",
+      name: "NASA LANCE FIRMS (VIIRS_NOAA20_NRT)",
       url: firms.source_url_redacted,
     });
   }

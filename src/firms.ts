@@ -107,7 +107,7 @@ export async function fetchFirmsHotspots(params: {
   dayRange: 1 | 2 | 3;
   mapKey?: string;
 }): Promise<FirmsSummary> {
-  const dataset = "VIIRS_SNPP_NRT";
+  const dataset = "VIIRS_NOAA20_NRT";
   const bbox = buildBbox(params.lat, params.lon, params.radiusKm);
   const redactedUrl = `https://firms.modaps.eosdis.nasa.gov/api/area/csv/<MAP_KEY>/${dataset}/${bbox}/${params.dayRange}`;
 
