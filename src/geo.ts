@@ -22,6 +22,15 @@ const STOP_WORDS = new Set([
   "air quality",
   "pm2.5",
   "aqi",
+  "the",
+  "a",
+  "an",
+  "last",
+  "past",
+  "all",
+  "any",
+  "next",
+  "this",
 ]);
 
 export function parseCoordinates(text: string): { lat: number; lon: number } | null {
@@ -66,8 +75,8 @@ export function extractPlaceCandidate(text: string): string | null {
   const candidates: string[] = [];
   let match: RegExpExecArray | null;
   while ((match = prepRegex.exec(cleaned)) !== null) {
-    const raw = match[1].replace(/,\s*$/, "").trim();
-    if (raw.length >= 2 && !STOP_WORDS.has(raw.toLowerCase())) {
+    const raw = match[1].replace(/,\s*$/, "").replace(/^the\s+/i, "").trim();
+    if (raw.length >= 3 && !STOP_WORDS.has(raw.toLowerCase())) {
       candidates.push(raw);
     }
   }
