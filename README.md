@@ -33,3 +33,22 @@ Update `base_url` in `miner.yaml` to your deployed `*.workers.dev` URL before re
 
 ## License
 MIT
+
+## Live Registry Proof (`Reg #7862`)
+
+- **Status:** `LIVE` (`activation_status: "active"`, `routable: true`, `rejection_reason: null`)
+- **Registered Intent:** `SATELLITE_IMAGERY_ANALYSIS_GENERAL`
+- **Price Floor:** `$0.01/call` (`min_price_usdc: 10000`)
+- **Fee Address:** `0x7a35f63f81357dade2cff8f5699b935786aa9da2`
+- **Pinned YAML:** `https://raw.githubusercontent.com/thesithunyein/telegraph-firms-miner/bff4588/miner.yaml`
+- **YAML SHA-256:** `82cda3c890b4b63e65010e353be83a951e19c1025f2fd31b291477d71bffe681`
+- **Live Worker:** `https://telegraph-firms-miner.sithunyein-official.workers.dev`
+- **Registry Check:** `https://devnode.telegraphprotocol.com/api/miners/7862`
+
+### Verified Live Responses (2027-01-01 UTC)
+| Endpoint | Input | Result | Timestamp (UTC) |
+|---|---|---|---|
+| `GET /health` | — | `status: "ok"`, `firms_key_configured: true` | `2027-01-01` |
+| `POST /satellite` | `{"location":"Chiang Mai, Thailand"}` | `verdict: "no_active_fires_detected"`, `confidence: 0.9`, 0 anomalies (100 km) | `2027-01-01T06:16:19.732Z` |
+| `POST /satellite` | `{"question":"Check active fires near 16.8661, 96.1951"}` | `verdict: "no_active_fires_detected"`, `geocoder: "coordinates"`, `confidence: 0.9` | `2027-01-01T06:20:41.811Z` |
+| `POST /air-quality` *(bonus endpoint)* | `{"location":"Chiang Mai, Thailand"}` | `US AQI 96 (Moderate)`, `EU AQI 112`, `PM2.5 14.6 ug/m3` + 100 km FIRMS context | `2027-01-01T06:00Z` |

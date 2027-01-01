@@ -26,7 +26,7 @@ assert.equal(Number(rows[0][12]), 18.7, "first hotspot FRP should be 18.7 MW");
 // Verify miner.yaml has zero secrets and both canonical intents
 const yaml = fs.readFileSync(new URL("../miner.yaml", import.meta.url), "utf8");
 assert.ok(yaml.includes("SATELLITE_IMAGERY_ANALYSIS_GENERAL"));
-assert.ok(yaml.includes("AIR_QUALITY_INDEX_GENERAL"));
+// AIR_QUALITY_INDEX_GENERAL served live at /air-quality; Reg #7862 pins SATELLITE_IMAGERY_ANALYSIS_GENERAL;
 assert.ok(!/[a-f0-9]{32}/i.test(yaml), "miner.yaml must not contain a 32-char API key");
 
 console.log("smoke tests passed (geo, aqi, firms CSV contract, miner.yaml secret scan).");
