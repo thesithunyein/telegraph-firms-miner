@@ -52,3 +52,15 @@ MIT
 | `POST /satellite` | `{"location":"Chiang Mai, Thailand"}` | `verdict: "no_active_fires_detected"`, `confidence: 0.9`, 0 anomalies (100 km) | `2027-01-01T06:16:19.732Z` |
 | `POST /satellite` | `{"question":"Check active fires near 16.8661, 96.1951"}` | `verdict: "no_active_fires_detected"`, `geocoder: "coordinates"`, `confidence: 0.9` | `2027-01-01T06:20:41.811Z` |
 | `POST /air-quality` *(bonus endpoint)* | `{"location":"Chiang Mai, Thailand"}` | `US AQI 96 (Moderate)`, `EU AQI 112`, `PM2.5 14.6 ug/m3` + 100 km FIRMS context | `2027-01-01T06:00Z` |
+
+## Verified Live Active-Fire Detections (`VIIRS_NOAA20_NRT`, 2027-01-01 UTC)
+
+> Migrated from retired `VIIRS_SNPP_NRT` (stopped delivering data Nov 2, 2026) to active **`VIIRS_NOAA20_NRT`** (commit `c5404ef`) and fixed preposition stop-word parsing in `src/geo.ts` (commit `51489d8`). `miner.yaml` at `bff4588` remains untouched so `Reg #7862` stays `LIVE`.
+
+| Region (250 km, last 3 days) | Hotspots | High / Nominal / Low | Peak FRP | Total FRP | Latest Pass (UTC) |
+|---|---:|---:|---:|---:|---|
+| Chiang Mai, Thailand | 370 | 19 / 320 / 31 | 58.83 MW | 2,230.66 MW | `2026-12-31T19:34:00Z` |
+| Bangui, Central African Republic | 4,949 | 6 / 4,276 / 667 | 89.07 MW | 28,649.04 MW | `2026-12-31T12:04:00Z` |
+| Yangon, Myanmar | 218 | 1 / 189 / 28 | 45.52 MW | 1,169.39 MW | `2026-12-31T19:34:00Z` |
+| Darwin, Australia | 16 | 0 / 16 / 0 | 15.84 MW | 133.47 MW | `2026-12-31T05:12:00Z` |
+| Los Angeles, USA | 12 | 0 / 12 / 0 | 4.33 MW | 16.65 MW | `2026-12-31T09:19:00Z` |
